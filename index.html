@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'sha256-Wt3/wm8QN6lweKcV/w9A3zmEiKV7ca8cZ+MXjfa2wpI=' 'sha256-ueslAYyxiSWGpE489LYacJBAN3e5i2B21zvVuCOi9BI='; worker-src 'self'; manifest-src 'self'; style-src 'sha256-C1c5/c5qFhaMxwkH5LFJ9qIifR4bl8ek0+TUABoDA0Q='; img-src data: blob:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'sha256-GhWgeuePnL+x1Z9phkH2VnoYdnqR9uQw4Fe3froKiW4=' 'sha256-ueslAYyxiSWGpE489LYacJBAN3e5i2B21zvVuCOi9BI='; worker-src 'self'; manifest-src 'self'; style-src 'sha256-C1c5/c5qFhaMxwkH5LFJ9qIifR4bl8ek0+TUABoDA0Q='; img-src data: blob:">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6edf6">
@@ -804,7 +804,7 @@ body#little-sun-demo {margin: 0; min-width: 0; padding: 0}
   var emptyDay = { version: 0, status: "blank", entries: [] };
   var labels = { blank: "\u672A\u586B\u5199", none: "\u5F53\u5929\u6CA1\u6709", recorded: "\u6709\u8BB0\u5F55" };
   var initialDate = /* @__PURE__ */ new Date();
-  var page = "calendar";
+  var page = "today";
   var activeDay = dateKey(initialDate);
   var month = activeDay.slice(0, 7);
   var returnPage = "today";
@@ -1237,7 +1237,7 @@ body#little-sun-demo {margin: 0; min-width: 0; padding: 0}
     pressRipple(quick);
     if (await refresh("today")) openForm(null);
   });
-  refresh("calendar", activeDay).then(() => {
+  refresh("today", activeDay).then(() => {
     if (!store.persisted) setNotice("\u5F53\u524D\u6253\u5F00\u65B9\u5F0F\u53EA\u80FD\u4E34\u65F6\u8BB0\u5F55\u3002\u5173\u95ED\u524D\u8BF7\u5728\u300C\u6211\u7684\u300D\u4E0B\u8F7D\u5907\u4EFD\u3002", true);
   });
 })();

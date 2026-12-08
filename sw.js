@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const prefix = "dotling:" + scope.pathname + ":";
-const cacheName = prefix + "v1";
+const cacheName = prefix + "v2";
 const urls = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"]
   .map(path => new URL(path, scope).href);
 const assets = new Set(urls);
