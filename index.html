@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'sha256-GhWgeuePnL+x1Z9phkH2VnoYdnqR9uQw4Fe3froKiW4=' 'sha256-ueslAYyxiSWGpE489LYacJBAN3e5i2B21zvVuCOi9BI='; worker-src 'self'; manifest-src 'self'; style-src 'sha256-C1c5/c5qFhaMxwkH5LFJ9qIifR4bl8ek0+TUABoDA0Q='; img-src data: blob:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'sha256-3K667BINNzHw5kcKFiHj8WmFFjGWQNQ4J5LjXlcNUck=' 'sha256-ueslAYyxiSWGpE489LYacJBAN3e5i2B21zvVuCOi9BI='; worker-src 'self'; manifest-src 'self'; style-src 'sha256-z7XMm46brLc30ZLLPeMOGC/vlUDlsixl38hgXvExj6M='; img-src data: blob:">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6edf6">
@@ -622,6 +622,45 @@ body#little-sun-demo {margin: 0; min-width: 0; padding: 0}
   }
   #little-sun-demo .sun-primary {background:#5c397e; color:#fff8ff}
 }
+
+#little-sun-demo .sun-type-group {margin-top: 12px}
+#little-sun-demo .sun-type-group .sun-type-group-label {
+  margin: 0 0 5px;
+  color: var(--soft, #67536f);
+  font-size: 13px;
+  font-weight: 650;
+}
+#little-sun-demo .sun-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 6px;
+  margin-top: 0;
+}
+#little-sun-demo .sun-type-grid button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 6px 7px;
+  border-radius: 12px;
+  text-align: left;
+}
+#little-sun-demo .sun-type-badge {
+  display: grid;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  background: var(--lavender, #e9ddf5);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1;
+}
+#little-sun-demo .sun-type-caption {min-width: 0; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere}
+#little-sun-demo .sun-type-grid button[aria-pressed="true"] .sun-type-badge {background: var(--accent, #5c397e); color: var(--on-accent, #fff8ff)}
+#little-sun-demo .sun-type-fallback {margin-top: 8px}
 </style>
 </head>
 <body id="little-sun-demo">
@@ -654,7 +693,15 @@ body#little-sun-demo {margin: 0; min-width: 0; padding: 0}
   </template>
 <script>(() => {
   // work/dotling-offline/model.mjs
-  var types = ["\u504F\u786C\u5C0F\u7C92", "\u6210\u5F62\u5E26\u5C0F\u5757", "\u6210\u5F62\u5E26\u88C2\u7EB9", "\u6210\u5F62\u4E14\u5149\u6ED1", "\u67D4\u8F6F\u5C0F\u5757", "\u677E\u6563\u7CCA\u72B6", "\u6C34\u6837"];
+  var types = [
+    "\u5206\u6563\u7684\u786C\u5C0F\u7C92",
+    "\u8FDE\u6210\u6761\uFF0C\u8868\u9762\u6709\u786C\u5757",
+    "\u6210\u6761\uFF0C\u8868\u9762\u6709\u88C2\u7EB9",
+    "\u6210\u6761\uFF0C\u5149\u6ED1\u67D4\u8F6F",
+    "\u67D4\u8F6F\u5C0F\u5757\uFF0C\u8FB9\u7F18\u6E05\u695A",
+    "\u677E\u6563\uFF0C\u8FB9\u7F18\u4E0D\u89C4\u5219",
+    "\u6C34\u6837\uFF0C\u65E0\u53EF\u89C1\u56FA\u4F53"
+  ];
   var feelings = ["\u8F7B\u677E", "\u6709\u70B9\u8D39\u529B", "\u611F\u89C9\u6CA1\u7ED3\u675F", "\u80C0\u80C0\u7684", "\u4E0D\u8212\u670D", "\u5F88\u6025"];
   var observations = ["\u75BC\u75DB", "\u7EA2\u8272\u75D5\u8FF9", "\u7A81\u51FA\u611F"];
   var maxEntries = 24;
@@ -957,26 +1004,57 @@ body#little-sun-demo {margin: 0; min-width: 0; padding: 0}
     const group = el("div", "", "sun-choices");
     group.setAttribute("role", "group");
     group.setAttribute("aria-label", title);
-    const isKind = field === "kind";
     items.forEach((item, index) => {
-      const value = isKind ? (index + 1) % (types.length + 1) : index;
-      const current = () => isKind ? draft.kind === value : draft[field].includes(value);
+      const current = () => draft[field].includes(index);
       const toggle = button(item, () => {
-        if (isKind) {
-          draft.kind = current() ? null : value;
-          [...group.children].forEach((child, offset) => {
-            child.setAttribute("aria-pressed", String(draft.kind === (offset + 1) % (types.length + 1)));
-          });
-        } else {
-          draft[field] = current() ? draft[field].filter((item2) => item2 !== index) : [...draft[field], index];
-          toggle.setAttribute("aria-pressed", String(current()));
-        }
+        draft[field] = current() ? draft[field].filter((item2) => item2 !== index) : [...draft[field], index];
+        toggle.setAttribute("aria-pressed", String(current()));
       });
-      if (isKind && value > 0) toggle.setAttribute("aria-label", "\u7C7B\u578B " + value);
       toggle.setAttribute("aria-pressed", String(current()));
       group.append(toggle);
     });
     container.append(group);
+    return container;
+  }
+  function typeChoices() {
+    const container = card("\u7C7B\u578B \xB7 \u53EF\u9009");
+    const controls = /* @__PURE__ */ new Map();
+    const groups = [
+      ["\u504F\u786C", [1, 2]],
+      ["\u6210\u5F62", [3, 4]],
+      ["\u504F\u8F6F\u5230\u6C34\u6837", [5, 6, 7]]
+    ];
+    function select(kind) {
+      draft.kind = draft.kind === kind ? null : kind;
+      for (const [number, control] of controls) {
+        control.setAttribute("aria-pressed", String(draft.kind === number));
+      }
+    }
+    for (const [label, numbers] of groups) {
+      const section = el("div", "", "sun-type-group");
+      section.setAttribute("role", "group");
+      section.setAttribute("aria-label", label);
+      const caption = el("p", label, "sun-type-group-label");
+      caption.setAttribute("aria-hidden", "true");
+      const grid = el("div", "", "sun-choices sun-type-grid");
+      for (const kind of numbers) {
+        const description = types[kind - 1];
+        const option = button("", () => select(kind), "sun-type-option");
+        option.setAttribute("aria-label", "\u7C7B\u578B " + kind + "\uFF0C" + description);
+        option.setAttribute("aria-pressed", String(draft.kind === kind));
+        option.append(el("span", String(kind), "sun-type-badge"), el("span", description, "sun-type-caption"));
+        controls.set(kind, option);
+        grid.append(option);
+      }
+      section.append(caption, grid);
+      container.append(section);
+    }
+    const fallback = el("div", "", "sun-choices sun-type-fallback");
+    const unsure = button("\u4E0D\u786E\u5B9A", () => select(0));
+    unsure.setAttribute("aria-pressed", String(draft.kind === 0));
+    controls.set(0, unsure);
+    fallback.append(unsure);
+    container.append(fallback);
     return container;
   }
   function formView() {
@@ -989,11 +1067,7 @@ body#little-sun-demo {margin: 0; min-width: 0; padding: 0}
     time.required = true;
     time.value = draft.time;
     timeCard.append(label, time);
-    const typesCard = choices("\u7C7B\u578B \xB7 \u53EF\u9009", [...types.map((_, index) => String(index + 1)), "\u4E0D\u786E\u5B9A"], "kind");
-    const guide = el("details");
-    guide.append(el("summary", "\u67E5\u770B\u7F16\u53F7\u8BF4\u660E"));
-    types.forEach((item, index) => guide.append(el("p", index + 1 + " \xB7 " + item)));
-    typesCard.append(guide);
+    const typesCard = typeChoices();
     const feelingsCard = choices("\u4F53\u611F \xB7 \u53EF\u591A\u9009", feelings, "tags");
     const more = el("details");
     more.open = draft.observations.length > 0;
