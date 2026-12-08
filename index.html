@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'sha256-3K667BINNzHw5kcKFiHj8WmFFjGWQNQ4J5LjXlcNUck=' 'sha256-ueslAYyxiSWGpE489LYacJBAN3e5i2B21zvVuCOi9BI='; worker-src 'self'; manifest-src 'self'; style-src 'sha256-z7XMm46brLc30ZLLPeMOGC/vlUDlsixl38hgXvExj6M='; img-src data: blob:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'sha256-nj0u/Nm7cZpO7+msavZmUOrR+Cb7i60Qu8+e+jESs0A=' 'sha256-ueslAYyxiSWGpE489LYacJBAN3e5i2B21zvVuCOi9BI='; worker-src 'self'; manifest-src 'self'; style-src 'sha256-DhZIMR4+bwXH2oYcbn5ZPJ6QULZRdtQ2O3Y+QeQCtTY='; img-src data: blob:">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6edf6">
@@ -623,44 +623,99 @@ body#little-sun-demo {margin: 0; min-width: 0; padding: 0}
   #little-sun-demo .sun-primary {background:#5c397e; color:#fff8ff}
 }
 
-#little-sun-demo .sun-type-group {margin-top: 12px}
-#little-sun-demo .sun-type-group .sun-type-group-label {
-  margin: 0 0 5px;
-  color: var(--soft, #67536f);
-  font-size: 13px;
-  font-weight: 650;
+#little-sun-demo .sun-type-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
-#little-sun-demo .sun-type-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 6px;
-  margin-top: 0;
+#little-sun-demo .sun-type-help {
+  min-width:44px;
+  min-height:44px;
+  padding:0;
+  color:var(--soft);
+  border-color:transparent;
+  background:transparent;
 }
-#little-sun-demo .sun-type-grid button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  min-height: 52px;
-  padding: 6px 7px;
-  border-radius: 12px;
-  text-align: left;
+#little-sun-demo .sun-type-anchors,
+#little-sun-demo .sun-type-scale {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  margin-inline:-7px;
 }
-#little-sun-demo .sun-type-badge {
-  display: grid;
-  flex: 0 0 20px;
-  width: 20px;
-  height: 20px;
-  place-items: center;
-  background: var(--lavender, #e9ddf5);
-  border-radius: 50%;
-  font-size: 12px;
-  font-weight: 650;
-  line-height: 1;
+#little-sun-demo .sun-type-anchors {
+  color:var(--soft);
+  font-size:12px;
+  text-align:center;
 }
-#little-sun-demo .sun-type-caption {min-width: 0; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere}
-#little-sun-demo .sun-type-grid button[aria-pressed="true"] .sun-type-badge {background: var(--accent, #5c397e); color: var(--on-accent, #fff8ff)}
-#little-sun-demo .sun-type-fallback {margin-top: 8px}
+#little-sun-demo .sun-type-anchors span:nth-child(2) {grid-column:4}
+#little-sun-demo .sun-type-anchors span:last-child {grid-column:7}
+#little-sun-demo .sun-type-scale {
+  position:relative;
+  isolation:isolate;
+}
+#little-sun-demo .sun-type-scale::before {
+  content:"";
+  position:absolute;
+  top:50%;
+  left:7%;
+  right:7%;
+  z-index:-1;
+  border-top:1px solid var(--line);
+}
+#little-sun-demo .sun-type-scale .sun-type-option {
+  display:grid;
+  place-items:center;
+  min-width:0;
+  min-height:44px;
+  padding:0;
+  background:transparent;
+  border:0;
+  border-radius:12px;
+}
+#little-sun-demo .sun-type-number {
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  box-sizing:border-box;
+  border:1px solid var(--line);
+  border-radius:50%;
+  background:var(--paper);
+  font-size:14px;
+  font-weight:650;
+}
+#little-sun-demo .sun-type-option[aria-pressed="true"] .sun-type-number {
+  color:var(--on-accent);
+  background:var(--accent);
+  border-color:var(--accent);
+}
+#little-sun-demo .sun-type-footer {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  margin-top:2px;
+}
+#little-sun-demo .sun-type-last {font-size:12px;color:var(--soft)}
+#little-sun-demo .sun-type-unknown {
+  min-height:44px;
+  margin-left:auto;
+  padding:4px 10px;
+  font-size:13px;
+  border-radius:999px;
+}
+#little-sun-demo .sun-type-unknown[aria-pressed="true"] {
+  border-color:var(--accent);
+  background:var(--lavender);
+}
+#little-sun-demo .sun-type-tips {
+  margin:6px 0 0;
+  padding:8px 8px 8px 28px;
+  color:var(--soft);
+  background:var(--paper);
+  border-radius:12px;
+  font-size:13px;
+  line-height:1.6;
+}
 </style>
 </head>
 <body id="little-sun-demo">
@@ -694,13 +749,13 @@ body#little-sun-demo {margin: 0; min-width: 0; padding: 0}
 <script>(() => {
   // work/dotling-offline/model.mjs
   var types = [
-    "\u5206\u6563\u7684\u786C\u5C0F\u7C92",
-    "\u8FDE\u6210\u6761\uFF0C\u8868\u9762\u6709\u786C\u5757",
-    "\u6210\u6761\uFF0C\u8868\u9762\u6709\u88C2\u7EB9",
-    "\u6210\u6761\uFF0C\u5149\u6ED1\u67D4\u8F6F",
-    "\u67D4\u8F6F\u5C0F\u5757\uFF0C\u8FB9\u7F18\u6E05\u695A",
-    "\u677E\u6563\uFF0C\u8FB9\u7F18\u4E0D\u89C4\u5219",
-    "\u6C34\u6837\uFF0C\u65E0\u53EF\u89C1\u56FA\u4F53"
+    "\u504F\u786C \xB7 \u5206\u6563",
+    "\u504F\u786C \xB7 \u805A\u5728\u4E00\u8D77",
+    "\u6210\u5F62 \xB7 \u6709\u7EB9\u8DEF",
+    "\u6210\u5F62 \xB7 \u5E73\u6ED1",
+    "\u504F\u8F6F \xB7 \u8FB9\u7F18\u6E05\u695A",
+    "\u504F\u8F6F \xB7 \u8FB9\u7F18\u4E0D\u9F50",
+    "\u504F\u7A00 \xB7 \u6D41\u52A8"
   ];
   var feelings = ["\u8F7B\u677E", "\u6709\u70B9\u8D39\u529B", "\u611F\u89C9\u6CA1\u7ED3\u675F", "\u80C0\u80C0\u7684", "\u4E0D\u8212\u670D", "\u5F88\u6025"];
   var observations = ["\u75BC\u75DB", "\u7EA2\u8272\u75D5\u8FF9", "\u7A81\u51FA\u611F"];
@@ -801,6 +856,22 @@ body#little-sun-demo {margin: 0; min-width: 0; padding: 0}
       },
       month(month2) {
         return [...latest()].filter(([date]) => date.slice(0, 7) === month2).map(([date, value]) => ({ date, ...value }));
+      },
+      lastType(through) {
+        if (!isDate(through)) return null;
+        let mostRecentDay = "";
+        let mostRecentTime = "";
+        let kind = null;
+        for (const [date, value] of latest()) {
+          if (date > through || date < mostRecentDay) continue;
+          for (const entry of value.entries) {
+            if (!entry.kind || date === mostRecentDay && entry.time < mostRecentTime) continue;
+            mostRecentDay = date;
+            mostRecentTime = entry.time;
+            kind = entry.kind;
+          }
+        }
+        return kind;
       },
       save(date, value) {
         const clean = parseDay(value);
@@ -1018,43 +1089,49 @@ body#little-sun-demo {margin: 0; min-width: 0; padding: 0}
   }
   function typeChoices() {
     const container = card("\u7C7B\u578B \xB7 \u53EF\u9009");
+    const title = container.firstElementChild;
+    title.classList.add("sun-type-title");
+    const tips = el("ol", "", "sun-type-tips");
+    tips.id = "type-tips";
+    tips.hidden = true;
+    types.forEach((description) => tips.append(el("li", description)));
+    const help = button("?", () => {
+      tips.hidden = !tips.hidden;
+      help.setAttribute("aria-expanded", String(!tips.hidden));
+    }, "sun-type-help");
+    help.setAttribute("aria-label", "\u67E5\u770B\u7C7B\u578B\u63D0\u793A");
+    help.setAttribute("aria-expanded", "false");
+    help.setAttribute("aria-controls", tips.id);
+    title.append(help);
+    const anchors = el("div", "", "sun-type-anchors");
+    anchors.setAttribute("aria-hidden", "true");
+    for (const label of ["\u504F\u786C", "\u6210\u5F62", "\u504F\u7A00"]) anchors.append(el("span", label));
+    const row = el("div", "", "sun-type-scale");
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", "\u7C7B\u578B\u7F16\u53F7");
     const controls = /* @__PURE__ */ new Map();
-    const groups = [
-      ["\u504F\u786C", [1, 2]],
-      ["\u6210\u5F62", [3, 4]],
-      ["\u504F\u8F6F\u5230\u6C34\u6837", [5, 6, 7]]
-    ];
     function select(kind) {
       draft.kind = draft.kind === kind ? null : kind;
       for (const [number, control] of controls) {
         control.setAttribute("aria-pressed", String(draft.kind === number));
       }
     }
-    for (const [label, numbers] of groups) {
-      const section = el("div", "", "sun-type-group");
-      section.setAttribute("role", "group");
-      section.setAttribute("aria-label", label);
-      const caption = el("p", label, "sun-type-group-label");
-      caption.setAttribute("aria-hidden", "true");
-      const grid = el("div", "", "sun-choices sun-type-grid");
-      for (const kind of numbers) {
-        const description = types[kind - 1];
-        const option = button("", () => select(kind), "sun-type-option");
-        option.setAttribute("aria-label", "\u7C7B\u578B " + kind + "\uFF0C" + description);
-        option.setAttribute("aria-pressed", String(draft.kind === kind));
-        option.append(el("span", String(kind), "sun-type-badge"), el("span", description, "sun-type-caption"));
-        controls.set(kind, option);
-        grid.append(option);
-      }
-      section.append(caption, grid);
-      container.append(section);
+    for (let kind = 1; kind <= types.length; kind++) {
+      const option = button("", () => select(kind), "sun-type-option");
+      option.append(el("span", String(kind), "sun-type-number"));
+      option.setAttribute("aria-label", "\u7C7B\u578B " + kind);
+      option.setAttribute("aria-pressed", String(draft.kind === kind));
+      controls.set(kind, option);
+      row.append(option);
     }
-    const fallback = el("div", "", "sun-choices sun-type-fallback");
-    const unsure = button("\u4E0D\u786E\u5B9A", () => select(0));
+    const footer = el("div", "", "sun-type-footer");
+    const last = draft.index === null ? store.lastType(activeDay) : null;
+    if (last !== null) footer.append(el("span", "\u4E0A\u6B21\u9009\u4E86 " + last, "sun-type-last"));
+    const unsure = button("\u4E0D\u786E\u5B9A", () => select(0), "sun-type-unknown");
     unsure.setAttribute("aria-pressed", String(draft.kind === 0));
     controls.set(0, unsure);
-    fallback.append(unsure);
-    container.append(fallback);
+    footer.append(unsure);
+    container.append(anchors, row, footer, tips);
     return container;
   }
   function formView() {
