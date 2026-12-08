@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'sha256-nj0u/Nm7cZpO7+msavZmUOrR+Cb7i60Qu8+e+jESs0A=' 'sha256-ueslAYyxiSWGpE489LYacJBAN3e5i2B21zvVuCOi9BI='; worker-src 'self'; manifest-src 'self'; style-src 'sha256-DhZIMR4+bwXH2oYcbn5ZPJ6QULZRdtQ2O3Y+QeQCtTY='; img-src data: blob:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'sha256-evq3L4cv3idizKri/Eisc7n+s5XJVa0nMtu1CpFGv08=' 'sha256-ueslAYyxiSWGpE489LYacJBAN3e5i2B21zvVuCOi9BI='; worker-src 'self'; manifest-src 'self'; style-src 'sha256-UJOSwdsXKk2igTmYMQkHI8KA5HGyuY2mAR1hEXjiq/4='; img-src data: blob:">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6edf6">
@@ -709,12 +709,36 @@ body#little-sun-demo {margin: 0; min-width: 0; padding: 0}
 }
 #little-sun-demo .sun-type-tips {
   margin:6px 0 0;
-  padding:8px 8px 8px 28px;
+  padding:3px 7px;
   color:var(--soft);
   background:var(--paper);
   border-radius:12px;
+  list-style:none;
+}
+#little-sun-demo .sun-type-tips li + li {border-top:1px solid var(--line)}
+#little-sun-demo .sun-type-hint {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  width:100%;
+  min-height:44px;
+  padding:5px 3px;
+  text-align:left;
+  border:0;
+  border-radius:6px;
+  background:transparent;
+  color:var(--ink);
   font-size:13px;
-  line-height:1.6;
+}
+#little-sun-demo .sun-type-hint-number {
+  display:grid;
+  place-items:center;
+  width:20px;
+  height:20px;
+  flex:0 0 20px;
+  border-radius:50%;
+  background:var(--lavender);
+  font-size:12px;
 }
 </style>
 </head>
@@ -749,13 +773,13 @@ body#little-sun-demo {margin: 0; min-width: 0; padding: 0}
 <script>(() => {
   // work/dotling-offline/model.mjs
   var types = [
-    "\u504F\u786C \xB7 \u5206\u6563",
-    "\u504F\u786C \xB7 \u805A\u5728\u4E00\u8D77",
-    "\u6210\u5F62 \xB7 \u6709\u7EB9\u8DEF",
-    "\u6210\u5F62 \xB7 \u5E73\u6ED1",
-    "\u504F\u8F6F \xB7 \u8FB9\u7F18\u6E05\u695A",
-    "\u504F\u8F6F \xB7 \u8FB9\u7F18\u4E0D\u9F50",
-    "\u504F\u7A00 \xB7 \u6D41\u52A8"
+    "\u786C\u5C0F\u7C92\uFF0C\u5F7C\u6B64\u5206\u5F00",
+    "\u8FDE\u6210\u4E00\u6761\uFF0C\u8868\u9762\u6709\u786C\u5757",
+    "\u6210\u5F62\uFF0C\u8868\u9762\u6709\u88C2\u7EB9",
+    "\u6210\u5F62\uFF0C\u8868\u9762\u5E73\u6ED1",
+    "\u67D4\u8F6F\u5C0F\u5757\uFF0C\u8FB9\u7F18\u6E05\u695A",
+    "\u677E\u6563\uFF0C\u8FB9\u7F18\u4E0D\u89C4\u5219",
+    "\u5B8C\u5168\u6C34\u6837"
   ];
   var feelings = ["\u8F7B\u677E", "\u6709\u70B9\u8D39\u529B", "\u611F\u89C9\u6CA1\u7ED3\u675F", "\u80C0\u80C0\u7684", "\u4E0D\u8212\u670D", "\u5F88\u6025"];
   var observations = ["\u75BC\u75DB", "\u7EA2\u8272\u75D5\u8FF9", "\u7A81\u51FA\u611F"];
@@ -1093,12 +1117,13 @@ body#little-sun-demo {margin: 0; min-width: 0; padding: 0}
     title.classList.add("sun-type-title");
     const tips = el("ol", "", "sun-type-tips");
     tips.id = "type-tips";
+    tips.setAttribute("aria-label", "\u7C7B\u578B\u5BF9\u7167");
     tips.hidden = true;
-    types.forEach((description) => tips.append(el("li", description)));
-    const help = button("?", () => {
-      tips.hidden = !tips.hidden;
-      help.setAttribute("aria-expanded", String(!tips.hidden));
-    }, "sun-type-help");
+    const help = button("?", () => showTips(tips.hidden), "sun-type-help");
+    function showTips(open) {
+      tips.hidden = !open;
+      help.setAttribute("aria-expanded", String(open));
+    }
     help.setAttribute("aria-label", "\u67E5\u770B\u7C7B\u578B\u63D0\u793A");
     help.setAttribute("aria-expanded", "false");
     help.setAttribute("aria-controls", tips.id);
@@ -1110,8 +1135,8 @@ body#little-sun-demo {margin: 0; min-width: 0; padding: 0}
     row.setAttribute("role", "group");
     row.setAttribute("aria-label", "\u7C7B\u578B\u7F16\u53F7");
     const controls = /* @__PURE__ */ new Map();
-    function select(kind) {
-      draft.kind = draft.kind === kind ? null : kind;
+    function select(kind, toggle = true) {
+      draft.kind = toggle && draft.kind === kind ? null : kind;
       for (const [number, control] of controls) {
         control.setAttribute("aria-pressed", String(draft.kind === number));
       }
@@ -1123,6 +1148,16 @@ body#little-sun-demo {margin: 0; min-width: 0; padding: 0}
       option.setAttribute("aria-pressed", String(draft.kind === kind));
       controls.set(kind, option);
       row.append(option);
+      const item = el("li");
+      const hint = button("", () => {
+        select(kind, false);
+        showTips(false);
+        option.focus({ preventScroll: true });
+      }, "sun-type-hint");
+      hint.setAttribute("aria-label", "\u9009\u62E9\u7C7B\u578B " + kind + "\uFF0C" + types[kind - 1]);
+      hint.append(el("span", String(kind), "sun-type-hint-number"), el("span", types[kind - 1]));
+      item.append(hint);
+      tips.append(item);
     }
     const footer = el("div", "", "sun-type-footer");
     const last = draft.index === null ? store.lastType(activeDay) : null;
